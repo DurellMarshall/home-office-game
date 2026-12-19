@@ -120,7 +120,29 @@ Fable fun review (`learning-game/fable-fun-review-1-dec-19.md`) in rank order. M
   longer show job ids; the SuiteQL differences and the six-behaviour table moved from Learning to menu > About.
 - Checker, hidden checks and help costs are unchanged. Real prices are unchanged. Older saves load (new settings fill in).
 
-## Tests (513, all passing)
+## Fun pass, milestone 2 (Dec 19, night): clients, surprises, streaks
+- **Five clients, each a character.** Dana (Ridgeline) and Luis (Harbor) from the start, then Sam at Pinecrest Coffee Roasters
+  (haggles: offers 20% under your rate; "Ask for your full rate" works if Sam likes you or your reputation is 35+), Jess at
+  Northwind Fitness Supply (often sends "one more thing" after a delivery) and Robin at Gulfline Marine Parts (pays about 12 days
+  late and emails to say sorry on the promised day). Each has a portrait, a mood (happy, neutral, worried) and a voice. The new
+  Clients app shows mood, what they're like and your history together. New clients arrive through a referral after a clean streak
+  of 3, or on their own by Jan 6, 9 and 12. Each new client has their own practice database (tools/seed.py, same planted problems).
+- **Clients remember.** A client's next email opens with a line about your last job together, by name ("Your 'Top 5 customers
+  for May 2026' was spot on..."), and accepted emails count the jobs you've done for them.
+- **Surprises.** A note in the mail about every 3 days (Jordan, NetSuite tips, the landlord, your day-job manager, Mom); rush jobs
+  with a knock at the door (double pay, due the next night, gone if nobody takes them); a production fire (2.5x pay, due 9 AM);
+  referrals after a clean streak; and two misses in 30 days makes a client walk away for 3 weeks, then ask to try again.
+- **Streaks and weekly goals.** A clean streak (right first time, no help) multiplies the tip by 1.1 per job up to 1.5, shown in
+  the top bar. Each week has 3 goals (finish 3 jobs plus two drawn from: clean jobs, billing a target, two clients, a Solo
+  delivery, an early delivery, a streak of 3), +2 reputation each and +3 more for all three.
+- **20 new jobs** (011 to 030), so the pack has 30 across 5 clients: dead stock, custom fields, credit limits, role permissions,
+  window functions, inactive employees with roles, open periods, reorder lists, new accounts, sales by rep, unshipped orders,
+  duplicate vendors, average invoice by subsidiary, payments and their invoices, A/P aging, journal balances, LEFT JOIN access
+  audits and more. Every one passes the pack validator on both databases on 5 dates. New skills: LEFT JOIN, window functions
+  (ROW_NUMBER), roles and permissions, setup records.
+- The single-file page is now about 25 MB (ten databases).
+
+## Tests (707, all passing)
 
 | File | What it checks | Count |
 |---|---|---|
