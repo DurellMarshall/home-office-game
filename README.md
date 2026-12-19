@@ -142,6 +142,19 @@ Fable fun review (`learning-game/fable-fun-review-1-dec-19.md`) in rank order. M
   (ROW_NUMBER), roles and permissions, setup records.
 - The single-file page is now about 25 MB (ten databases).
 
+## The 3D home and the shop (Dec 19, night)
+
+You asked for the whole game in 3D. The room you play in is now a real 3D scene (three.js through react-three-fiber). The computer's work screens are the same 2D apps as before, opened on top of the room.
+
+- **The apartment:** desk corner with you at the laptop (typing, idling, stretching at End day), window with a street and a car going by, couch, rug, coffee table, bookshelf, kitchen, clock on game time, calendar, the house and farm pictures that fill in as you save. Drag to turn the room a little, scroll to zoom. Click the desk to sit closer, click the laptop to work.
+- **Light by time of day:** morning, afternoon, evening and night each have their own sun, sky and lamp light.
+- **House and farm:** the goal card has **Go see it**, which drives you out to the house or the farm in 3D (sheep, goats, ducks on the pond, barn, crops). They're rewards you look at until you can afford them, as in the design.
+- **Shop items in 3D:** every desk, chair and laptop look changes the 3D model. 21 more items for the apartment each show up where they belong (coffee maker on the counter, second monitor on the desk, record player on the bookshelf, string lights along the ceiling, and so on). Pick one in the shop and it turns in a 3D preview before you buy.
+- **Real prices:** each new item's price was read on the store's own product page on Dec 19, 2026 (Target, Best Buy, IKEA, Home Depot). Where a sale was showing, the game uses the regular price. Walmart was out of reach from here, so nothing uses Walmart prices; 9 items I couldn't confirm were left out rather than guessed.
+- **Perks (never touch checking or help costs):** coffee maker, +1 side-work hour a week; second monitor, your last run's results stay on screen under the new one; record player, warmer music with a vinyl crackle; mechanical keyboard, clackier typing.
+- **Flat drawing:** the menu has "Use the flat drawing" if you ever want the old picture back. The flat drawing shows the desk, chair and laptop, not the new items.
+- **On computers without WebGL** the game draws the same 3D scene with a slower vector renderer (no shadows, about 4 redraws a second). That's how I play-tested it, because my test browser has no WebGL. On your Windows PC with Chrome or Edge it should use WebGL, with shadows and full speed, but I couldn't see that version myself.
+
 ## Tests (707, all passing)
 
 | File | What it checks | Count |
