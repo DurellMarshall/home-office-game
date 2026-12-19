@@ -155,7 +155,18 @@ You asked for the whole game in 3D. The room you play in is now a real 3D scene 
 - **Flat drawing:** the menu has "Use the flat drawing" if you ever want the old picture back. The flat drawing shows the desk, chair and laptop, not the new items.
 - **On computers without WebGL** the game draws the same 3D scene with a slower vector renderer (no shadows, about 4 redraws a second). That's how I play-tested it, because my test browser has no WebGL. On your Windows PC with Chrome or Edge it should use WebGL, with shadows and full speed, but I couldn't see that version myself.
 
-## Tests (707, all passing)
+## Fun pass, milestone 3 (Dec 19, night): skill tree, titles, chapters, retainers
+
+- **Skill tree:** Learning opens on a map of all 18 skills in four columns (Basics, Next steps, Joins and groups, Advanced and admin). Each node fills by help level. A locked node says what opens it ("Patch on SELECT and WHERE, now Pick") and which clients' jobs it opens. The first ten jobs are always offered; later jobs wait until their skills are open.
+- **Titles:** Side Hustler, then Freelancer (4 jobs passed), Consultant (12 jobs passed and reputation 40), Retainer Partner (a signed retainer and reputation 60). A new title reprints your business card on screen. The HUD shows your title, and its card shows how far you are toward the next one.
+- **Reputation tiers:** New in town, Reliable (25, clients refer you), Trusted (40, retainer offers), Go-to (60), In demand (80). The HUD bar shows how far to the next tier.
+- **Chapters:** three chapters (Side money, then the next two), each with a short goal list. Finishing one plays a two-panel scene and shows the next goal.
+- **Retainers:** a happy client (mood 70+, 3+ jobs, reputation 40+) can offer $600 a month for up to 6 hours of on-call work. Sign it in Mail, or say not now and sign later. It pays on the 1st and sends an on-call job on Mondays. This is the retainer business you said you want to sell, in small.
+- **Fixes:** older saves were missing skills added later, which made Learning go blank; saves now fill them in. Each computer app now has a guard that shows the error and a way back, instead of a blank page.
+
+## Tests (728 across 15 files, all passing on Dec 19)
+
+The table lists the first eight files. The later ones cover the fun pass: clients and surprises, the engine changes, the 3D home, the shop items, and the skill tree, titles, chapters and retainers (including their screens).
 
 | File | What it checks | Count |
 |---|---|---|
@@ -170,9 +181,9 @@ You asked for the whole game in 3D. The room you play in is now a real 3D scene 
 
 ## Not in this build
 
-Weekend 2 (saved search builder, 5 more jobs, retainer preview), AI clients, the tax engine, the house and farm
-scenes, car and kitchen upgrades, exam and interview mode, and the full exam objective matrix. In this build the shop
-looks change the art only.
+Weekend 2 (saved search builder, 5 more jobs), AI clients, the tax engine, car and kitchen upgrades, exam and
+interview mode, and the full exam objective matrix. The house and farm are places you visit as rewards, not places
+you live or farm in.
 
 ## Browser play-test (Dec 19, on the GitHub Pages copy)
 
