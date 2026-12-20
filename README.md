@@ -164,6 +164,13 @@ You asked for the whole game in 3D. The room you play in is now a real 3D scene 
 - **Retainers:** a happy client (mood 70+, 3+ jobs, reputation 40+) can offer $600 a month for up to 6 hours of on-call work. Sign it in Mail, or say not now and sign later. It pays on the 1st and sends an on-call job on Mondays. This is the retainer business you said you want to sell, in small.
 - **Fixes:** older saves were missing skills added later, which made Learning go blank; saves now fill them in. Each computer app now has a guard that shows the error and a way back, instead of a blank page.
 
+## Fun pass, milestone 4 (Dec 20, early morning): data stories and fixes
+
+- **What you found:** every one of the 30 jobs now ends with the client saying what your result showed, read from the real answer ("Zion Zimmer has 314 of our 400 customers... that's not a sales team, that's one person"). It shows on the Accepted card and at the top of the client's mail. The line is a template filled from the result, so it's true on every variant, date and save; if a fact can't be read, the line is left out rather than shown wrong.
+- **Pointer help** now marks only the clause it means (the WHERE lines, the select list or the GROUP BY), not the whole editor.
+- **Job emails 009 and 010** no longer give away the answer to their first step.
+- **Mood face:** when a client's mood moves (for example after you ask for your full rate), the change flashes beside the face, and a short note says how they took it.
+
 ## Tests (728 across 15 files, all passing on Dec 19)
 
 The table lists the first eight files. The later ones cover the fun pass: clients and surprises, the engine changes, the 3D home, the shop items, and the skill tree, titles, chapters and retainers (including their screens).
