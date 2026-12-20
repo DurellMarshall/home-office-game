@@ -10,8 +10,8 @@ Built Dec 19, 2026 from the reviewed design (Doc "Home Office: career simulator 
 
 ## How to open it on Windows
 
-**Easiest, nothing to install:** download `dist-single/index.html` (one 12 MB file with everything inside: the game,
-the SQL engine and the four practice databases) and double-click it. It opens in Edge or Chrome and works offline.
+**Easiest, nothing to install:** download `dist-single/index.html` (one 26 MB file with everything inside: the game,
+the SQL engine and the ten practice databases, two for each client) and double-click it. It opens in Edge or Chrome and works offline.
 Your career saves in that browser automatically. Use the ☰ menu > *Export save file* now and then to keep a copy, and
 *Import save file* to load it on another computer or browser.
 
@@ -31,7 +31,7 @@ npm run dev
 ```
 
 then open http://localhost:5173. `npm run build:single` rebuilds the one-file version into `dist-single/`;
-`npm run build` makes a normal static site in `dist/`. `npm test` runs every test (488).
+`npm run build` makes a normal static site in `dist/`. `npm test` runs every test (751).
 
 ## What's in it
 
@@ -39,12 +39,12 @@ then open http://localhost:5173. `npm run build:single` rebuilds the one-file ve
   night), a wall calendar, and the house and farm goal pictures with progress bars. Click the desk or the computer to
   zoom in (0.4 s), Esc or *Room* to zoom out.
 - **The computer:** Mail, Work, Bank, Shop, Learning and Calendar on a small desktop with a dock and toasts. Music and
-  about 27 sound effects made with the browser's audio (see milestone 1 below), with volumes and a mute switch.
+  25 sound effects made with the browser's audio (see milestone 1 below), with volumes and a mute switch.
 - **Work:** the SuiteQL console (editor with autocomplete, Ctrl+Enter to run, results grid, lessons under the
   results), a Records Catalog panel (record types and fields), the job's ladder step (Trace, Pick, Patch, Fill or
   Solo), Try Solo, the three help levels with their costs, and Deliver. Every answer is checked by code on the
   client's data and on a hidden second database.
-- **The 10 Weekend 1 jobs** from Ridgeline Outfitters (Dana) and Harbor Supply Co (Luis), with variants, the
+- **The jobs:** the 10 Weekend 1 jobs (30 in all now, see milestone 2) from Ridgeline Outfitters (Dana) and Harbor Supply Co (Luis), with variants, the
   inbox rules (3 on day one, 2 more per delivery, at most 4 waiting, 1 more at End day if fewer than 2), repeat
   requests after the 10, follow-ups 3 and 10 days after a miss, and the skip rule for jobs that would be empty.
 - **Money and time:** $1,000 start, your take-home pay every other Friday from Jan 8, $2,408 of bills on the 1st
@@ -107,7 +107,7 @@ Fable fun review (`learning-game/fable-fun-review-1-dec-19.md`) in rank order. M
 - **Cold open instead of the setup form.** A new career starts on a black screen with a phone buzz; Jordan texts that Dana at
   Ridgeline needs a NetSuite person tonight. Two chips answer pay and hours, then the lights come up. Jordan's texts then walk
   job one (open Dana's email, accept, answer in Work) and step aside after the first payment.
-- **Sound.** A generative lo-fi music loop whose tempo and filter follow the time of day, and 24 synthesized effects (keys,
+- **Sound.** A generative lo-fi music loop whose tempo and filter follow the time of day, and 25 synthesized effects (keys,
   query whoosh, row ticks, stamp, coins, cash register, tax jar, chime, bill thunk, door knock, phone buzz, day-end sting and
   more). Menu has separate Music and Effects volumes; the speaker button mutes both. Nothing is recorded; see CREDITS.md.
 - **Living room.** Mug steam, a swaying plant, a clock second hand, a car crossing the lot, a screen flicker, the light
@@ -193,7 +193,7 @@ I started a new career on the GitHub Pages copy and played it like a player woul
 Covered: the cold open, 12 jobs passed for Dana, Luis, Sam and Jess (Pick, Patch, Trace and Solo, a rush job, one wrong delivery
 sent back and fixed), Dana's $600 retainer, the second monitor and a chair from the shop showing up in the 3D room, weekend
 days, a Monday, a Nudge, all three weekly goals, the Freelancer title and the next title after it. Screenshots are in
-`screenshots/` (Dec 20).
+`/mnt/project-files/screenshots/` in the project folder (Dec 20).
 
 What the play found, all fixed, each with a test:
 
