@@ -292,3 +292,10 @@ are meant to pick; the 006 repeat didn't come up live (its 3 versions pass the o
 
 Fictional clients and data. NetSuite is a trademark of Oracle; the game isn't affiliated with Oracle and uses no Oracle
 logos or branding. Fonts: Nunito (SIL Open Font License).
+
+## Boomi training game (in `boomi/`)
+
+A separate, standalone practice game for learning Boomi integration, hosted on the same site at
+https://durellmarshall.github.io/home-office-game/boomi/ . It is one self-contained file (`boomi/index.html`),
+so it does not touch the Home Office game. Screens are drawn for the game and all data is invented; it is not made by
+or affiliated with Boomi. Progress saves in the browser.
