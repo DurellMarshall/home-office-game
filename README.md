@@ -35,11 +35,11 @@ then open http://localhost:5173. `npm run build:single` rebuilds the one-file ve
 
 ## What's in it
 
-- **Home:** the apartment in isometric SVG art, light that follows the game clock (morning, afternoon, evening,
+- **Home:** the apartment (now a 3D room, see below; the first build's isometric SVG art is still in the menu as the flat drawing), light that follows the game clock (morning, afternoon, evening,
   night), a wall calendar, and the house and farm goal pictures with progress bars. Click the desk or the computer to
   zoom in (0.4 s), Esc or *Room* to zoom out.
-- **The computer:** Mail, Work, Bank, Shop, Learning and Calendar on a small desktop with a dock and toasts. Four
-  sounds (new email, payment, job accepted, mistake) made with the browser's audio, with a mute switch.
+- **The computer:** Mail, Work, Bank, Shop, Learning and Calendar on a small desktop with a dock and toasts. Music and
+  about 27 sound effects made with the browser's audio (see milestone 1 below), with volumes and a mute switch.
 - **Work:** the SuiteQL console (editor with autocomplete, Ctrl+Enter to run, results grid, lessons under the
   results), a Records Catalog panel (record types and fields), the job's ladder step (Trace, Pick, Patch, Fill or
   Solo), Try Solo, the three help levels with their costs, and Deliver. Every answer is checked by code on the
@@ -49,9 +49,9 @@ then open http://localhost:5173. `npm run build:single` rebuilds the one-file ve
   requests after the 10, follow-ups 3 and 10 days after a miss, and the skip rule for jobs that would be empty.
 - **Money and time:** $1,000 start, your take-home pay every other Friday from Jan 8, $2,408 of bills on the 1st
   from Feb 1, side pay on net 30 with 25% into a tax jar, savings transfers, overdue bills with the three choices
-  and the $35 late fee, the weekly quota of 3 jobs (+2 reputation), reputation, deadlines, and the calendar that
+  and the $35 late fee, the weekly quota of 3 jobs (+1 reputation), reputation, deadlines, and the calendar that
   moves only when you finish work or press End day (10 to 30 side hours a week, 22 by default).
-- **Shop:** the 9 looks at real prices (folding table to a $2,199 laptop); you can only buy what your cash covers;
+- **Shop:** the 9 looks (plus 21 room items added later, see the 3D section) at real prices (folding table to a $2,199 laptop); you can only buy what your cash covers;
   selling back pays half.
 - **Learning:** skill map with each skill's level, interview cards you can rewrite, the mistake log, Practice mode
   (no money, no clock) and the SuiteQL differences list.
@@ -134,7 +134,7 @@ Fable fun review (`learning-game/fable-fun-review-1-dec-19.md`) in rank order. M
   referrals after a clean streak; and two misses in 30 days makes a client walk away for 3 weeks, then ask to try again.
 - **Streaks and weekly goals.** A clean streak (right first time, no help) multiplies the tip by 1.1 per job up to 1.5, shown in
   the top bar. Each week has 3 goals (finish 3 jobs plus two drawn from: clean jobs, billing a target, two clients, a Solo
-  delivery, an early delivery, a streak of 3), +2 reputation each and +3 more for all three.
+  delivery, an early delivery, a streak of 3), +1 reputation each and +2 more for all three (lowered from +2 and +3 after fun review 2).
 - **20 new jobs** (011 to 030), so the pack has 30 across 5 clients: dead stock, custom fields, credit limits, role permissions,
   window functions, inactive employees with roles, open periods, reorder lists, new accounts, sales by rep, unshipped orders,
   duplicate vendors, average invoice by subsidiary, payments and their invoices, A/P aging, journal balances, LEFT JOIN access
@@ -158,7 +158,7 @@ You asked for the whole game in 3D. The room you play in is now a real 3D scene 
 ## Fun pass, milestone 3 (Dec 19, night): skill tree, titles, chapters, retainers
 
 - **Skill tree:** Learning opens on a map of all 18 skills in four columns (Basics, Next steps, Joins and groups, Advanced and admin). Each node fills by help level. A locked node says what opens it ("Patch on SELECT and WHERE, now Pick") and which clients' jobs it opens. The first ten jobs are always offered; later jobs wait until their skills are open.
-- **Titles:** Side Hustler, then Freelancer (4 jobs passed), Consultant (12 jobs passed and reputation 40), Retainer Partner (a signed retainer and reputation 60). A new title reprints your business card on screen. The HUD shows your title, and its card shows how far you are toward the next one.
+- **Titles:** Side Hustler, then Freelancer (4 jobs passed), Consultant (12 jobs passed and reputation 40), Retainer Partner (20 jobs passed, a signed retainer and reputation 60; the 20 jobs were added after the Dec 20 play-test, see below). A new title reprints your business card on screen. The HUD shows your title, and its card shows how far you are toward the next one.
 - **Reputation tiers:** New in town, Reliable (25, clients refer you), Trusted (40, retainer offers), Go-to (60), In demand (80). The HUD bar shows how far to the next tier.
 - **Chapters:** three chapters (Side money, then the next two), each with a short goal list. Finishing one plays a two-panel scene and shows the next goal.
 - **Retainers:** a happy client (mood 70+, 3+ jobs, reputation 40+) can offer $600 a month for up to 6 hours of on-call work. Sign it in Mail, or say not now and sign later. It pays on the 1st and sends an on-call job on Mondays. This is the retainer business you said you want to sell, in small.
@@ -171,7 +171,52 @@ You asked for the whole game in 3D. The room you play in is now a real 3D scene 
 - **Job emails 009 and 010** no longer give away the answer to their first step.
 - **Mood face:** when a client's mood moves (for example after you ask for your full rate), the change flashes beside the face, and a short note says how they took it.
 
-## Tests (728 across 15 files, all passing on Dec 19)
+## Fun review 2 (Dec 20)
+
+A second Fable review read the build, the play-test notes and the screenshots against the first review's 12-box
+acceptance test. It found two blockers: jobs repeated too early, and the game paced too fast (reputation 76 and a
+retainer within the first hour, while still in chapter 1). Changes:
+
+- **No early repeats.** "One more thing" requests and retainer Monday jobs now come from that client's unseen jobs
+  first. In a test playing from a new save, the first 25 deliveries are 25 different jobs; repeats start only when the
+  unseen jobs left are still locked on the skill tree.
+- **Slower reputation.** Right first time is +2 (was +3), each weekly goal +1 (was +2), all three +2 (was +3), the
+  weekly quota +1 (was +2). Twelve clean jobs now end short of Go-to.
+- **The retainer waits for chapter 2.** No client offers one in chapter 1 (earn your first $1,000 and become a
+  Freelancer first).
+- **Inbox count.** The top bar shows job offers waiting, and opening Mail marks Accepted and payment emails (already
+  shown as moments) and closed offers as read.
+
+## Fresh-save play-test (Dec 20, about 50 minutes on the live page)
+
+I started a new career on the GitHub Pages copy and played it like a player would, against the fun review's acceptance test.
+Covered: the cold open, 12 jobs passed for Dana, Luis, Sam and Jess (Pick, Patch, Trace and Solo, a rush job, one wrong delivery
+sent back and fixed), Dana's $600 retainer, the second monitor and a chair from the shop showing up in the 3D room, weekend
+days, a Monday, a Nudge, all three weekly goals, the Freelancer title and the next title after it. Screenshots are in
+`screenshots/` (Dec 20).
+
+What the play found, all fixed, each with a test:
+
+- The Work header showed the base fee on a rush job; it now shows the agreed fee and "(rush)" or "(production fire)".
+- Work that ran past your evening hours moved to the next day with no summary; you now get that day's wrap-up card first.
+- Sam introduced himself again on a repeat job; a client's hello now comes only on their first email.
+- Old job emails kept their Job tag after you finished them; they now say In progress or fade out once done.
+- "Ridgeline Outfitters's" is now "Ridgeline Outfitters'".
+- The skill-unlocked toast promised new mail that never came; it now says which clients' jobs can use the skill.
+- The reputation tiers promised Consultant at 60; the hints now match the real title rules.
+- A client's memory line nested double quotes inside quotes; it now uses single quotes.
+- A rush job repeated a job from 6 days earlier. A rush or production fire now picks a job you haven't seen that only uses
+  skills you've passed, and otherwise never a version you saw in the last 7 days.
+- The chapter 1 money goal read "$85 so far" while hundreds were billed; it now says what has landed and what is billed and on its way.
+- **A change to the design:** reputation climbed to 76 in 12 jobs, so the title went from Freelancer straight to Retainer
+  Partner in under an hour. Retainer Partner now also needs 20 jobs passed, so Consultant comes first and the top title
+  stays a longer goal.
+
+Left as they are (small): the catalog's Hide choice isn't remembered between jobs, and Jordan's tip toast can stay up a while.
+Not checked: the full-speed WebGL version of the 3D room (my test browser draws it with the slower renderer), and the flat
+drawing still doesn't show the newer shop items.
+
+## Tests (751 across 19 files, all passing on Dec 20)
 
 The table lists the first eight files. The later ones cover the fun pass: clients and surprises, the engine changes, the 3D home, the shop items, and the skill tree, titles, chapters and retainers (including their screens).
 
